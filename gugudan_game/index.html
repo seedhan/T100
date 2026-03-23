@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 와글와글 구구단 대모험! 🦄</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🌈 신나는 구구단 대기록! 🦄</h1>
+            <div class="score-board">
+                <span class="star">⭐</span> 별점수: <span id="score">0</span>
+            </div>
+        </header>
+        
+        <main>
+            <div id="start-screen" class="screen active">
+                <div class="main-character wobble">🦁</div>
+                <h2>구구단 마스터에 도전할 준비가 되었나요?</h2>
+                <button id="start-btn" class="cute-btn primary pulse">🚀 신나게 출발하기! 🚀</button>
+            </div>
+
+            <div id="game-screen" class="screen">
+                <div class="character-area">
+                    <div id="character" class="bounce">🐻</div>
+                </div>
+                <!-- 질문 영역 -->
+                <div class="question-box">
+                    <span id="num1">?</span> 
+                    <span class="operator">×</span> 
+                    <span id="num2">?</span>
+                    <span class="operator">=</span>
+                    <span class="question-mark">❓</span>
+                </div>
+                
+                <!-- 선택지 영역 -->
+                <div class="options-container" id="options">
+                    <button class="option-btn cute-btn" data-value=""></button>
+                    <button class="option-btn cute-btn" data-value=""></button>
+                    <button class="option-btn cute-btn" data-value=""></button>
+                    <button class="option-btn cute-btn" data-value=""></button>
+                </div>
+                <div id="feedback" class="feedback hidden">정답!</div>
+            </div>
+
+            <div id="end-screen" class="screen">
+                <div class="main-character tada">🎀</div>
+                <h2>🎉 대모험 무사히 종료! 🎉</h2>
+                <p class="final-text">획득한 별점수: <span id="final-score">0</span>점!!</p>
+                <div id="evaluation" class="evaluation-text">최고에요!</div>
+                <button id="restart-btn" class="cute-btn secondary">🔄 다시 모험 떠나기</button>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

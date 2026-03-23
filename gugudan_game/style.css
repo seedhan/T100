@@ -1,0 +1,288 @@
+/* style.css */
+:root {
+    --primary: #ff6b6b;
+    --secondary: #4ecdc4;
+    --tertiary: #ffe66d;
+    --quaternary: #ff9ff3;
+    --quinary: #1dd1a1;
+    --bg-color: #f7f1e3;
+    --text-color: #2c3e50;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jua', sans-serif;
+    background-color: var(--bg-color);
+    /* 알록달록 무늬 배경 */
+    background-image: 
+        radial-gradient(circle, var(--quaternary) 10%, transparent 10%),
+        radial-gradient(circle, var(--secondary) 10%, transparent 10%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+    padding: 20px;
+}
+
+.game-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15), 
+                inset 0 0 0 12px var(--tertiary),
+                inset 0 0 0 16px white;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    text-shadow: 2px 2px 0 var(--tertiary), 4px 4px 0 rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #34495e;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.score-board {
+    font-size: 1.6rem;
+    background: var(--quaternary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    box-shadow: 0 5px 0 #cc7fc3, 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.star {
+    animation: spin 3s linear infinite;
+    display: inline-block;
+    filter: drop-shadow(0 2px 0px rgba(0,0,0,0.2));
+}
+
+.screen {
+    display: none;
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.screen.active {
+    display: block;
+}
+
+.main-character {
+    font-size: 6rem;
+    margin: 20px 0;
+    text-shadow: 0 10px 10px rgba(0,0,0,0.1);
+}
+
+.cute-btn {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.5rem;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    width: 100%;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.cute-btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    filter: brightness(1.1);
+}
+
+.cute-btn:active {
+    transform: translateY(5px) scale(0.98);
+    box-shadow: 0 0px 0 rgba(0,0,0,0.2) !important;
+}
+
+.primary {
+    background-color: var(--primary);
+    box-shadow: 0 8px 0 #cc4b4b, 0 15px 20px rgba(255,107,107,0.4);
+}
+
+.secondary {
+    background-color: var(--secondary);
+    box-shadow: 0 8px 0 #3b9b95, 0 15px 20px rgba(78,205,196,0.4);
+}
+
+/* 게임 화면 */
+.character-area {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.question-box {
+    background: #fff;
+    font-size: 3.5rem;
+    padding: 25px 15px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 0 var(--tertiary), 0 15px 20px rgba(0,0,0,0.05);
+    color: var(--primary);
+    border: 4px solid var(--tertiary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.operator {
+    color: var(--quinary);
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.option-btn {
+    margin-top: 0;
+    font-size: 2.2rem;
+    padding: 20px 10px;
+    background-color: var(--secondary);
+    box-shadow: 0 8px 0 #3b9b95;
+}
+
+.option-btn:nth-child(2) { background-color: var(--quaternary); box-shadow: 0 8px 0 #cc7fc3; }
+.option-btn:nth-child(3) { background-color: #a29bfe; box-shadow: 0 8px 0 #6c5ce7; }
+.option-btn:nth-child(4) { background-color: #fdcb6e; box-shadow: 0 8px 0 #e17055; }
+
+.feedback {
+    margin-top: 25px;
+    font-size: 1.8rem;
+    padding: 15px;
+    border-radius: 20px;
+    opacity: 1;
+    transition: opacity 0.3s;
+    font-weight: normal;
+}
+
+.feedback.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.feedback.correct {
+    color: #10ac84;
+    background: #e8f8f5;
+    border: 3px solid #1dd1a1;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feedback.wrong {
+    color: #ee5253;
+    background: #fdedec;
+    border: 3px solid #ff6b6b;
+    animation: shake 0.5s;
+}
+
+.final-text {
+    font-size: 1.8rem;
+    margin: 20px 0;
+    color: var(--primary);
+}
+
+.evaluation-text {
+    font-size: 1.6rem;
+    background: var(--tertiary);
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    color: #b38f00;
+    box-shadow: 0 4px 0 #cca300;
+}
+
+/* 애니메이션 모음 */
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px) rotate(-5deg); }
+    40%, 80% { transform: translateX(10px) rotate(5deg); }
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+@keyframes tada {
+    0% { transform: scale(1); }
+    10%, 20% { transform: scale(0.9) rotate(-3deg); }
+    30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
+    40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+    100% { transform: scale(1); }
+}
+
+.wobble { animation: wobble 2s infinite ease-in-out; }
+.tada { animation: tada 2s infinite ease-in-out; }
+.bounce { animation: bounce 0.8s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+.pulse { animation: pulse 2s infinite; }
+
+@keyframes pulse {
+    0% { box-shadow: 0 8px 0 #cc4b4b, 0 0 0 0 rgba(255, 107, 107, 0.7); }
+    70% { box-shadow: 0 8px 0 #cc4b4b, 0 0 0 15px rgba(255, 107, 107, 0); }
+    100% { box-shadow: 0 8px 0 #cc4b4b, 0 0 0 0 rgba(255, 107, 107, 0); }
+}
+
+/* 모바일 대응 */
+@media (max-width: 400px) {
+    .game-container { padding: 30px 20px; border-width: 8px; border-radius: 30px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.3rem; }
+    .question-box { font-size: 2.8rem; padding: 15px 10px; }
+    .option-btn { font-size: 1.8rem; padding: 15px 5px; }
+    .score-board { font-size: 1.3rem; }
+}
